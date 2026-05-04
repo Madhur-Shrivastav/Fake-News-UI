@@ -196,8 +196,8 @@ const TECH_STACK = [
   { name: "Ollama", role: "Embeddings", color: T.amber },
   { name: "Spring Boot", role: "Java API", color: T.green },
   { name: "News API", role: "Data Source", color: T.red },
-  { name: "HuggingFace", role: "Transformers", color: T.textSecondary },
-  { name: "React.js", role: "Frontend", color: T.blue },
+  { name: "Gemini", role: "LLM", color: T.textSecondary },
+  { name: "React", role: "Frontend", color: T.blue },
   { name: "FastAPI", role: "ML Layer", color: T.green },
 ];
 
@@ -249,10 +249,34 @@ function TechStack() {
 
 // ── Team ──────────────────────────────────────────────────────────
 const TEAM = [
-  { initials: "SK", name: "Sonakshi Kundu", color: T.green },
-  { initials: "RN", name: "Rohan Negi", color: T.blue },
-  { initials: "MS", name: "Madhur Srivastav", color: T.amber },
-  { initials: "MB", name: "Mahi Bhardwaj", color: T.red },
+  {
+    initials: "MS",
+    name: "Madhur Srivastav",
+    sap: "500119876",
+    role: "RAG and Backend Developer",
+    color: T.green,
+  },
+  {
+    initials: "SK",
+    name: "Sonakshi Kundu",
+    sap: "500123866",
+    role: "Frontend Developer",
+    color: T.blue,
+  },
+  {
+    initials: "MB",
+    name: "Mahi Bhardwaj",
+    sap: "500120132",
+    role: "ML Engineer",
+    color: T.red,
+  },
+  {
+    initials: "RN",
+    name: "Rohan Negi",
+    sap: "500119593",
+    role: "Database Administrator",
+    color: T.amber,
+  },
 ];
 
 function Avatar({ initials, color, size = 34 }) {
@@ -283,11 +307,11 @@ function Team() {
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
         gap: 8,
       }}
     >
-      {TEAM.map(({ initials, name, color }) => (
+      {TEAM.map(({ initials, name, sap, role, color }) => (
         <div
           key={name}
           style={{
@@ -301,7 +325,14 @@ function Team() {
           }}
         >
           <Avatar initials={initials} color={color} />
-          <div style={{ fontSize: 12, color: T.textPrimary }}>{name}</div>
+
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 12, color: T.textPrimary }}>{name}</div>
+            <div style={{ fontSize: 10, color: T.textSecondary }}>
+              SAP: {sap}
+            </div>
+            <div style={{ fontSize: 10, color: color }}>{role}</div>
+          </div>
         </div>
       ))}
     </div>
