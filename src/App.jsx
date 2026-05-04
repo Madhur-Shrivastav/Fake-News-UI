@@ -5,6 +5,7 @@ import { USER_ID } from "./config";
 import { GlobalStyles } from "./components/UI";
 import History from "./pages/History";
 import Chat from "./pages/Chat";
+import AboutUs from "./pages/AboutUs";
 
 // ── Navbar ───────────────────────────────────────────────────────
 function Navbar({ view, setView, activeSession, onNewSession }) {
@@ -50,7 +51,7 @@ function Navbar({ view, setView, activeSession, onNewSession }) {
           className="hide-mobile"
           style={{ fontSize: 11, color: T.textSecondary, fontWeight: 500 }}
         >
-          NewsAgent
+          FactoScope
         </span>
       </div>
 
@@ -76,6 +77,16 @@ function Navbar({ view, setView, activeSession, onNewSession }) {
         <span className="hide-mobile" style={{ color: T.textDim }}>
           · {activeSession}
         </span>
+      </button>
+
+      <button
+        className={`nav-btn ${view === "about" ? "active" : ""}`}
+        onClick={() => setView("about")}
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+        </svg>
+        About Us
       </button>
 
       {/* Right side */}
@@ -166,9 +177,11 @@ export default function App() {
         <div style={{ flex: 1, overflow: "hidden" }}>
           {view === "history" ? (
             <History onOpenSession={openSession} />
-          ) : (
+          ) : view === "chat" ? (
             <Chat sessionId={activeSession} />
-          )}
+          ) : view === "about" ? (
+            <AboutUs />
+          ) : null}
         </div>
       </div>
     </>
