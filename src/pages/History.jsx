@@ -365,6 +365,9 @@ export default function History({ onOpenSession }) {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("updated");
 
+  console.log("User ID:", USER_ID);
+  console.log("API Base URL:", API_BASE);
+
   useEffect(() => {
     fetch(`${API_BASE}/sessions/${USER_ID}`)
       .then((r) => {
